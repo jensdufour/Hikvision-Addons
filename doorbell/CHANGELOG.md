@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5-dev - Unreleased
+
+- Restore `ring` for native HA doorbell-class events; `pressed` alone violates the device-class contract and will stop working in HA2027.4.
+- Update0.1.4-dev doorbell automation filters back to `ring`; card events remain `access_granted`/`access_denied`.
+- Add a regression check requiring `ring` in every doorbell-class discovery payload; preserve entity identities, topics, controls and freshness guards.
+
 ## 0.1.4-dev - Unreleased
 
 - Rename Doorbell event type `ring` to `pressed` and Card access types `card_unlock`/`card_rejected` to `access_granted`/`access_denied`.

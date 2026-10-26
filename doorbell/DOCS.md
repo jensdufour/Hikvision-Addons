@@ -84,9 +84,11 @@ Unlock controls the outdoor station's first relay through the existing SDK comma
 
 ## Future Migration
 
-Version0.1.4-dev renames the Doorbell event type `ring` to `pressed` and Card
-access types `card_unlock`/`card_rejected` to `access_granted`/`access_denied`.
-Update automation event-type filters when upgrading. Entity unique IDs, MQTT
+Version0.1.5-dev restores the Doorbell event type `ring`, required by HA's native
+doorbell device class. Version0.1.4-dev's `pressed` rename was incompatible and
+would stop working in HA2027.4. Update its doorbell automation filters back to
+`ring`. Card access keeps `access_granted`/`access_denied` (renamed from
+`card_unlock`/`card_rejected` in0.1.4-dev). Entity unique IDs, MQTT
 topics, names and attributes are unchanged. Stored history retains old types;
 the latest event timestamp is a record of an occurrence, not a held switch.
 Call-state values and button commands are unchanged.

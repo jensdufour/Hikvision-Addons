@@ -29,6 +29,8 @@ def test_discovery_has_only_scoped_entities(bridge):
     assert {item["name"] for item in configs} == {"Call state", "Doorbell", "Card access", "Unlock", "Stop ringing"}
     for config in configs:
         assert config["availability_mode"] == "all"
+        if config.get("device_class") == "doorbell":
+            assert "ring" in config["event_types"]
         if "command_topic" in config:
             assert config["retain"] is False
             assert config["qos"] == 0
@@ -64,7 +66,7 @@ def test_reconnect_rotates_topics_and_rejects_old_command(bridge):
 def test_ring_is_never_retained_or_replayed(bridge):
     bridge.client.publish.reset_mock()
     bridge.ring(bridge.devices[0])
-    assert json.loads(bridge.client.publish.call_args.args[1]) == {"event_type": "pressed"}
+    assert json.loads(bridge.client.publish.call_args.args[1]) == {"event_type": "ring"}
     assert bridge.client.publish.call_args.kwargs == {"qos": 0, "retain": False}
     bridge.connected = False
     bridge.ring(bridge.devices[0])
@@ -90,7 +92,7 @@ def test_card_discovery_is_diagnostic_not_a_command(bridge):
                if call.args[0].endswith("/config")]
     card = next(item for item in configs if item["name"] == "Card access")
     assert card["event_types"] == ["access_granted", "access_denied"]
-    assert next(item for item in configs if item["name"] == "Doorbell")["event_types"] == ["pressed"]
+    assert next(item for item in configs if item["name"] == "Doorbell")["event_types"] == ["ring"]
     assert card["icon"] == "mdi:card-account-details-outline"
     assert "command_topic" not in card
 

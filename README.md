@@ -8,7 +8,7 @@ Reduced from [pergolafabio/Hikvision-Addons](https://github.com/pergolafabio/Hik
 
 | Function | Behavior |
 | --- | --- |
-| Doorbell event | One outdoor `pressed` event for HA automations |
+| Doorbell event | One outdoor `ring` event, required by HA's native doorbell device class |
 | Card access | Outdoor `access_granted` and diagnostic `access_denied` events; no automatic controls |
 | Call state | Per-device `idle`, `ringing`, `oncall`, or `unknown` |
 | Unlock | Momentary outdoor first-relay button |
